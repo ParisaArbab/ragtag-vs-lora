@@ -1,0 +1,142 @@
+Yuanfang Cai and Denys Poshyvanyk
+(SANER 2027 Research Track Program Co-Chairs)
+
+SUBMISSION: 320
+TITLE: Retrieval-Augmented Few-Shot Prompting for Issue Report Classification: An Empirical Study
+
+----------------------- REVIEW 1 ---------------------
+
+SUBMISSION: 320
+TITLE: Retrieval-Augmented Few-Shot Prompting for Issue Report Classification: An Empirical Study
+
+----------- Overall evaluation -----------
+SCORE: -1 (weak reject)
+----- TEXT:
+Summary of the paper
+The paper investigates the use of few-shot prompting with example retrieval in LLMs for the classification of issue reports into bugs, features, and questions. The authors compare several approaches, namely VOTAG, which is based on the most similar neighbors, RAGTAG, which integrates such examples into the prompt, and BRAGTAG, which excludes bug examples when the label distribution instead indicates a question. The evaluation considers four models of different sizes from the Qwen2.5-Instruct family and 6,600 issues from 11 projects, with a comparison against LoRA fine-tuning. According to the authors, BRAGTAG improves question recognition at the cost of lower recall on bugs. Compared with fine-tuning, the approach reduces peak memory usage and does not require training, but increases inference time.
+
+
+Strengths
++ The evaluation considers 4 LLMs of different sizes, 11 projects, different numbers of examples, and a comparison with LoRA using the same splits.
++ The manuscript analyzes the trade-offs between performance, per-class results, invalid outputs, computational costs, and variability across projects, including the reduction in bug recall.
++ Reproducibility is well supported through the description of prompts and configurations, the calibration of the margin on the validation set, and the availability of the replication package.
+
+
+Weaknesses
+- The selection of configurations appears to be performed on the test set, potentially leading to overestimated performance and confidence intervals.
+- The main conclusion is too strong, because the absence of statistically significant differences in the average does not demonstrate equivalence with LoRA.
+- There is no comparison with a few-shot baseline.
+- The benefits in terms of data usage need to be qualified. The 11x factor concerns the data accessible per project, rather than a reduction in the overall annotation budget.
+
+
+Overall evaluation
+The paper is well written, and the availability of a replication package helps the reproducibility of the work. The main contribution is empirical, but I do believe the comparison to LoRA and discussion of the trade-offs involved may provide useful insights for future research.
+Nonetheless, the manuscript has a few methodological and statistical soundness issues, as well as some concerns regarding the interpretation of its practical implications, as explained below.
+
+Let's start with the methodological issues and, specifically, the separation between configuration selection and evaluation.
+
+My questions are: is the best k value selected on the test set? Similarly, is the choice between project-specific and project-agnostic settings based on test results?
+If so, the results for the best-performing configurations are optimistic, and the subsequent bootstrap does not resolve this issue. Configurations should be selected on the validation set and then tested on the test set.
+
+Second, the zero-shot comparison is not convincing to me, as it suggests that the retrieved examples are useful, but it doesn't clarify how much of that usefulness comes from similarity-based selection versus the general benefit of using examples. It would be much better to include a few-shot baseline with the same k and context budget for comparison.
+In this respect, I found a recent work, titled "Intent Extraction and Classification, Ensemble Classification and Explained Few-Shot Learning", which should be discussed, as it uses Qwen2.5 and few-shots.
+Do not misunderstand me. I don't mean the manuscript is not novel, but the comparison with alternative fine-tuning approaches is incomplete.
+
+With regard to the statistical soundness, the emphasis on "statistically indistinguishable" in the abstract and conclusions implies a level of comparability that the results don't fully support. Without fallback, LoRA clearly outperforms BRAGTAG on the 7B and 14B models, but averaging across the four model sizes hides this difference. It would be more helpful to report the differences and confidence intervals separately for pipelines with and without fallback. Additionally, asserting equivalence or non-inferiority requires a well-justified practical margin and robust statistical analysis.
+The manuscript mentions three repetitions only in the threats to validity. The authors should report the observed variability and explain how they integrated the repetitions into the bootstrap analysis, since a temperature of 0.1 does not guarantee deterministic outputs.
+
+Finally, from a practical perspective, as the paper correctly notes, the eleven project-specific indices contain the same 3300 issues used in the project-agnostic setting by LoRA. Thus, the 11x factor should be considered as a difference in the amount of data available to a single classifier, not a reduction of the total annotation cost. Likewise, the 33% memory reduction is for the peak memory usage in training and has no advantage in the serving phase alone.
+
+
+======== META-REVIEW =============
+The reviewers find the problem relevant; the paper is well written, and the trade-off analysis is useful. They also raise several issues that a revision should address. The choice of configurations like k and the project-specific setting may have been made on the test set, which could mean that the reported results are optimistic. The claim that RAG is statistically indistinguishable from LoRA is an exaggeration. LoRA clearly wins without fallback on the larger models, and lack of significance does not mean equivalence. The lack of a few-shot baseline that is not based on similarity-based retrieval and a single model family are detrimental to generalizability. Finally, it is crucial to qualify the practical benefits of the approach. The 11-fold data advantage does not lead to a reduction in annotation costs, the memory savings apply only during training, and the method still requires labeled issues from the same project to be effective.
+
+
+----------------------- REVIEW 2 ---------------------
+
+SUBMISSION: 320
+TITLE: Retrieval-Augmented Few-Shot Prompting for Issue Report Classification: An Empirical Study
+
+----------- Overall evaluation -----------
+SCORE: -1 (weak reject)
+----- TEXT:
+Issue report classification has been a major bottleneck in software issue management. Over the years, the research community has developed many techniques using machine learning, deep learning, pre-trained models, fine-tuned models, and, more recently, LLMs. According to existing literature, fine-tuned models perform the best, but they require substantial training data and computation. In this paper, the authors conduct an empirical study to investigate the potential of an LLM with RAG-based few-shot learning. They conduct experiments using an existing benchmark dataset and different scales/variants of an LLM, and answer four research questions. According to the paper, their retrieval-augmented few-shot approach presents a suitable alternative to a costly fine-tuning approach in terms of cost and performance trade-off. They also discuss threats, key findings, and conclude the paper with future work.
+
+Strengths:
++ Important, relevant research problem – issue report classification.
++ Interesting findings on the trade-off between fine-tuning and RAG-based few-shot LLMs.
++ The paper reads well and is easy to follow.
++ Important implications for practical use.
+
+Weakness
+- Lack of strong evidence of an optimal alternative.
+- Limited generalizability due to a lack of multiple models, including frontier models.
+- Biased claims towards LLM-based solutions.
+
+Detailed comments.
+The authors tackle an important research problem – issue report classification. The paper reads well and is easy to follow. It also presents an interesting trade-off between RAG-based few-shot learning and fine-tuning. The conducted experiments and analysis look substantial. However, there are a few issues that hurt the overall contribution of the work. Please see my detailed comments below.
+
+#Originality
+The presented work uses a novel combination of RAG and few-shot examples in the context of issue report classification with LLMs. While this combination might be new, the overall technical innovation of the work is rather limited. Both RAG and few-shot approaches are widely studied in the context of software engineering problems. I could not find any task-specific adaptations of these two concepts that substantially outperformed the alternatives in the work.
+
+#Significance
+The investigated problem is relevant for the software engineering community. Software practitioners deal with unlabelled issue reports every day, and an effective classification approach will greatly benefit them. However, the proposed method struggles with question- and bug-related issues, affecting its usability and practicality.
+
+The authors do a good job explaining the issues of wrong templates or noisy labels, but the current technique cannot overcome such challenges at this point.
+
+#Soundness
+The paper suffers from a few soundness issues. Please find my comments below.
+
+In the introduction section, the research gaps have not been established properly before proposing the empirical study.
+
+The experiment adopts only one model family, overlooking the capability of frontier models such as GPT or Claude. This severely restricts the generalizability of the findings.
+
+The authors present RAG-few-shot as a better alternative despite low performance and considerable costs. Its costs might not be lower, given the retrieval time and the inference cost of the LLMs. The argument about data samples might be weak since both groups are provided the same amount of data from 11 repositories. RAG-based techniques simply did not use the whole dataset due to their similarity-based retrieval. However, it still needed the whole corpus for its work.
+
+Besides, cross-project fine-tuning or cross-project RAG might be a more practical idea.  Project-specific data/ labels might not always be available.  The proposed solution will need the relevant issues from the same repository to succeed.
+
+It was not clear how the statistic involving 11x less data was calculated. Does it relate to 11 repositories? Such a claim could be an overestimation. How would RAG handle the challenges when a repository has neither issues nor labels? Fine-tuned models based on other repositories with labelled data could be the only option there. Such nuances need to be acknowledged.
+
+Another optimistic argument is that models can be swapped without retraining, which is true. However, the same performance or cost cannot be guaranteed with a different model.
+
+#Open science
+The replication package has been made public.
+
+#Presentation
+The paper reads well and is easy to follow.
+
+
+----------------------- REVIEW 3 ---------------------
+
+SUBMISSION: 320
+TITLE: Retrieval-Augmented Few-Shot Prompting for Issue Report Classification: An Empirical Study
+
+----------- Overall evaluation -----------
+SCORE: 1 (weak accept)
+----- TEXT:
+This paper focuses on comparing three retrieval methods with traditional one for classifying GitHub issues. Authors conduct an empirical study leveraging over 6000 issue reports from 11 different projects.  The results show that prompting method can achieve performance close to traditional fine-tuning while requiring no additional training. For example, BRAGTAG scored 78.1% compared with 77.1% of LoRA.   The authors also found that the two approaches discusses in the paper suitability on a project depends on its labeled data and its GPU budget.
+
+Strengths:
+1. Large dataset using 6600 github issues from 11 open source projects and 4 LLMs models of Qwen.
+2. Good evaluation covers both performance and also resource costs
+3.  Topic is interesting for exploring how prompt method compare with traditional method to achieve similar results
+
+Weaknesses:
+1. Limitation in LLM choice -> only use Qwen despite using 4 different models
+2. The results section contains too many metrics and comparisons which make a little difficult to identify important findings
+3. Need more explanation for retrieval methods
+
+Overall, the paper shows an interesting comparison of retrieval prompting methods with traditional finetuning method performance on GitHub issue classification. It is very well written and has good research questions and solid experiment results. Moreover, I like that it also has a comparison between performance and computational costs. However, I also have some concerns about like baseline comparison, generalizability, etc.
+
+Novelty: The paper examines how retrieval methods can support classification without traditional finetune. However, these methods are just an adaptation of retrieval fewshot prompting with an adding filtering rule. The authors should explain more about how this approach differs from existing techniques.
+
+Rigor: The experimental evaluation is comprehensive with using 6,600 issue reports from 11 projects and four Qwen2.5 model sizes.
+
+Section II.D: The paper compares RAGTAG with zero shot prompting and retrieval only voting. It does not include a standard few shot baseline using randomly selected examples to compare.
+Section IV.C: BRAGTAG improves macro F1 by 1.5-2.4 points compared to RAGTAG but then decreases bug recall by 2.5-13.8 points. For example, Qwen-3B bug recall drops from 80.3% to 66.5% => are these improvements good if more actual bugs may be missed?
+
+Relevance: The problem is relevant to software engineering as it can help developers organize and prioritize issue reports. Since the approach needs no training, it may also suit projects with limited resources. However, the experiments only cover 3 issue categories and 1 model. Also, the retrieval methods are not always faster as table III shows that Qwen-32B BRAGTAG takes 4.15 hours compared with 2.71 hours for fine-tuning.
+
+Verifiability and Transparency: The paper provides enough useful details about all the dataset, model configurations, prompts, and evaluation metrics. The use of an existing benchmark also supports comparison with previous work. However, it would be clearer if authors can provide more information and explanations about retrieval configurations as well as about the decisions on how to select the best number of examples.
+
+Presentation: The paper is generally clear and well organized. Figure 1 provides a good overview of all 3 methods. Tables I-III help showing comparison between their performance and costs.

@@ -1,0 +1,159 @@
+run_id,model,rq,stage,method,k,pool_size,queries,seed,planned,status,note
+qw35_9b/val_ragtag_k0,qw35_9b,RQ1,validation,zero-shot,0,2805,495,,yes,,reference only
+qw35_9b/val_ragtag_k3,qw35_9b,RQ1,validation,RAGTAG,3,2805,495,,yes,,selects k*
+qw35_9b/val_ragtag_k6,qw35_9b,RQ1,validation,RAGTAG,6,2805,495,,yes,,selects k*
+qw35_9b/val_ragtag_k9,qw35_9b,RQ1,validation,RAGTAG,9,2805,495,,yes,,selects k*
+qw35_9b/val_ragtag_k12,qw35_9b,RQ1,validation,RAGTAG,12,2805,495,,yes,,selects k*
+qw35_9b/val_ragtag_k15,qw35_9b,RQ1,validation,RAGTAG,15,2805,495,,yes,,selects k*
+qw35_9b/test_zeroshot,qw35_9b,RQ2,test,zero-shot,0,0,3300,,yes,,
+qw35_9b/test_ragtag_k3,qw35_9b,RQ1/RQ2,test,RAGTAG,3,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+qw35_9b/test_ragtag_k6,qw35_9b,RQ1/RQ2,test,RAGTAG,6,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+qw35_9b/test_ragtag_k9,qw35_9b,RQ1/RQ2,test,RAGTAG,9,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+qw35_9b/test_ragtag_k12,qw35_9b,RQ1/RQ2,test,RAGTAG,12,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+qw35_9b/test_ragtag_k15,qw35_9b,RQ1/RQ2,test,RAGTAG,15,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+qw35_9b/test_random_s1,qw35_9b,RQ2,test,random,k*,3300,3300,1,yes,,data/examples/random_seed1.csv
+qw35_9b/test_random_s2,qw35_9b,RQ2,test,random,k*,3300,3300,2,yes,,data/examples/random_seed2.csv
+qw35_9b/test_random_s3,qw35_9b,RQ2,test,random,k*,3300,3300,3,yes,,data/examples/random_seed3.csv
+qw35_9b/test_balanced_s1,qw35_9b,RQ2,test,balanced,k*,3300,3300,1,yes,,data/examples/balanced_seed1.csv
+qw35_9b/test_balanced_s2,qw35_9b,RQ2,test,balanced,k*,3300,3300,2,yes,,data/examples/balanced_seed2.csv
+qw35_9b/test_balanced_s3,qw35_9b,RQ2,test,balanced,k*,3300,3300,3,yes,,data/examples/balanced_seed3.csv
+qw35_9b/test_ownproject_s1,qw35_9b,RQ2,test,ownproject,k*,3300,3300,1,yes,,data/examples/ownproject_seed1.csv
+qw35_9b/test_ownproject_s2,qw35_9b,RQ2,test,ownproject,k*,3300,3300,2,yes,,data/examples/ownproject_seed2.csv
+qw35_9b/test_ownproject_s3,qw35_9b,RQ2,test,ownproject,k*,3300,3300,3,yes,,data/examples/ownproject_seed3.csv
+qw35_9b/test_vote_kstar,qw35_9b,RQ2,test,neighbour vote,k*,3300,3300,,yes,,CPU only
+qw35_9b/test_lora_s3407,qw35_9b,RQ2,test,LoRA,,3300,3300,3407,yes,,timed runs for RQ4
+qw35_9b/test_lora_s3408,qw35_9b,RQ2,test,LoRA,,3300,3300,3408,yes,,timed runs for RQ4
+qw35_9b/test_lora_s3409,qw35_9b,RQ2,test,LoRA,,3300,3300,3409,yes,,timed runs for RQ4
+qw35_9b/lopo_ragtag_kstar,qw35_9b,RQ3a,test,RAGTAG,k*,3000,3300,,yes,,"11 folds, one prediction file"
+qw35_9b/lopo_lora_s3407,qw35_9b,RQ3a,test,LoRA,,3000,3300,3407,yes,,"11 fine-tunes, one prediction file"
+qw35_9b/budget_ragtag_kstar_p10,qw35_9b,RQ3b,test,RAGTAG,k*,330,3300,,yes,,
+qw35_9b/budget_lora_p10_s3407,qw35_9b,RQ3b,test,LoRA,,330,3300,3407,yes,,3 epochs
+qw35_9b/budget_ragtag_kstar_p25,qw35_9b,RQ3b,test,RAGTAG,k*,825,3300,,yes,,
+qw35_9b/budget_lora_p25_s3407,qw35_9b,RQ3b,test,LoRA,,825,3300,3407,yes,,3 epochs
+qw35_9b/budget_ragtag_kstar_p50,qw35_9b,RQ3b,test,RAGTAG,k*,1650,3300,,yes,,
+qw35_9b/budget_lora_p50_s3407,qw35_9b,RQ3b,test,LoRA,,1650,3300,3407,yes,,3 epochs
+qw35_9b/cost_zeroshot,qw35_9b,RQ4,timing,zeroshot,,0,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+qw35_9b/cost_ragtag_kstar,qw35_9b,RQ4,timing,ragtag_kstar,,3300,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+qw35_9b/cost_lora,qw35_9b,RQ4,timing,lora,,3300,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+gm4_12b/val_ragtag_k0,gm4_12b,RQ1,validation,zero-shot,0,2805,495,,yes,,reference only
+gm4_12b/val_ragtag_k3,gm4_12b,RQ1,validation,RAGTAG,3,2805,495,,yes,,selects k*
+gm4_12b/val_ragtag_k6,gm4_12b,RQ1,validation,RAGTAG,6,2805,495,,yes,,selects k*
+gm4_12b/val_ragtag_k9,gm4_12b,RQ1,validation,RAGTAG,9,2805,495,,yes,,selects k*
+gm4_12b/val_ragtag_k12,gm4_12b,RQ1,validation,RAGTAG,12,2805,495,,yes,,selects k*
+gm4_12b/val_ragtag_k15,gm4_12b,RQ1,validation,RAGTAG,15,2805,495,,yes,,selects k*
+gm4_12b/test_zeroshot,gm4_12b,RQ2,test,zero-shot,0,0,3300,,yes,,
+gm4_12b/test_ragtag_k3,gm4_12b,RQ1/RQ2,test,RAGTAG,3,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gm4_12b/test_ragtag_k6,gm4_12b,RQ1/RQ2,test,RAGTAG,6,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gm4_12b/test_ragtag_k9,gm4_12b,RQ1/RQ2,test,RAGTAG,9,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gm4_12b/test_ragtag_k12,gm4_12b,RQ1/RQ2,test,RAGTAG,12,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gm4_12b/test_ragtag_k15,gm4_12b,RQ1/RQ2,test,RAGTAG,15,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gm4_12b/test_random_s1,gm4_12b,RQ2,test,random,k*,3300,3300,1,yes,,data/examples/random_seed1.csv
+gm4_12b/test_random_s2,gm4_12b,RQ2,test,random,k*,3300,3300,2,yes,,data/examples/random_seed2.csv
+gm4_12b/test_random_s3,gm4_12b,RQ2,test,random,k*,3300,3300,3,yes,,data/examples/random_seed3.csv
+gm4_12b/test_balanced_s1,gm4_12b,RQ2,test,balanced,k*,3300,3300,1,yes,,data/examples/balanced_seed1.csv
+gm4_12b/test_balanced_s2,gm4_12b,RQ2,test,balanced,k*,3300,3300,2,yes,,data/examples/balanced_seed2.csv
+gm4_12b/test_balanced_s3,gm4_12b,RQ2,test,balanced,k*,3300,3300,3,yes,,data/examples/balanced_seed3.csv
+gm4_12b/test_ownproject_s1,gm4_12b,RQ2,test,ownproject,k*,3300,3300,1,yes,,data/examples/ownproject_seed1.csv
+gm4_12b/test_ownproject_s2,gm4_12b,RQ2,test,ownproject,k*,3300,3300,2,yes,,data/examples/ownproject_seed2.csv
+gm4_12b/test_ownproject_s3,gm4_12b,RQ2,test,ownproject,k*,3300,3300,3,yes,,data/examples/ownproject_seed3.csv
+gm4_12b/test_vote_kstar,gm4_12b,RQ2,test,neighbour vote,k*,3300,3300,,yes,,CPU only
+gm4_12b/test_lora_s3407,gm4_12b,RQ2,test,LoRA,,3300,3300,3407,yes,,timed runs for RQ4
+gm4_12b/test_lora_s3408,gm4_12b,RQ2,test,LoRA,,3300,3300,3408,yes,,timed runs for RQ4
+gm4_12b/test_lora_s3409,gm4_12b,RQ2,test,LoRA,,3300,3300,3409,yes,,timed runs for RQ4
+gm4_12b/lopo_ragtag_kstar,gm4_12b,RQ3a,test,RAGTAG,k*,3000,3300,,yes,,"11 folds, one prediction file"
+gm4_12b/lopo_lora_s3407,gm4_12b,RQ3a,test,LoRA,,3000,3300,3407,yes,,"11 fine-tunes, one prediction file"
+gm4_12b/budget_ragtag_kstar_p10,gm4_12b,RQ3b,test,RAGTAG,k*,330,3300,,yes,,
+gm4_12b/budget_lora_p10_s3407,gm4_12b,RQ3b,test,LoRA,,330,3300,3407,yes,,3 epochs
+gm4_12b/budget_ragtag_kstar_p25,gm4_12b,RQ3b,test,RAGTAG,k*,825,3300,,yes,,
+gm4_12b/budget_lora_p25_s3407,gm4_12b,RQ3b,test,LoRA,,825,3300,3407,yes,,3 epochs
+gm4_12b/budget_ragtag_kstar_p50,gm4_12b,RQ3b,test,RAGTAG,k*,1650,3300,,yes,,
+gm4_12b/budget_lora_p50_s3407,gm4_12b,RQ3b,test,LoRA,,1650,3300,3407,yes,,3 epochs
+gm4_12b/cost_zeroshot,gm4_12b,RQ4,timing,zeroshot,,0,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+gm4_12b/cost_ragtag_kstar,gm4_12b,RQ4,timing,ragtag_kstar,,3300,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+gm4_12b/cost_lora,gm4_12b,RQ4,timing,lora,,3300,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+mi3_8b/val_ragtag_k0,mi3_8b,RQ1,validation,zero-shot,0,2805,495,,yes,,reference only
+mi3_8b/val_ragtag_k3,mi3_8b,RQ1,validation,RAGTAG,3,2805,495,,yes,,selects k*
+mi3_8b/val_ragtag_k6,mi3_8b,RQ1,validation,RAGTAG,6,2805,495,,yes,,selects k*
+mi3_8b/val_ragtag_k9,mi3_8b,RQ1,validation,RAGTAG,9,2805,495,,yes,,selects k*
+mi3_8b/val_ragtag_k12,mi3_8b,RQ1,validation,RAGTAG,12,2805,495,,yes,,selects k*
+mi3_8b/val_ragtag_k15,mi3_8b,RQ1,validation,RAGTAG,15,2805,495,,yes,,selects k*
+mi3_8b/test_zeroshot,mi3_8b,RQ2,test,zero-shot,0,0,3300,,yes,,
+mi3_8b/test_ragtag_k3,mi3_8b,RQ1/RQ2,test,RAGTAG,3,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+mi3_8b/test_ragtag_k6,mi3_8b,RQ1/RQ2,test,RAGTAG,6,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+mi3_8b/test_ragtag_k9,mi3_8b,RQ1/RQ2,test,RAGTAG,9,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+mi3_8b/test_ragtag_k12,mi3_8b,RQ1/RQ2,test,RAGTAG,12,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+mi3_8b/test_ragtag_k15,mi3_8b,RQ1/RQ2,test,RAGTAG,15,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+mi3_8b/test_random_s1,mi3_8b,RQ2,test,random,k*,3300,3300,1,yes,,data/examples/random_seed1.csv
+mi3_8b/test_random_s2,mi3_8b,RQ2,test,random,k*,3300,3300,2,yes,,data/examples/random_seed2.csv
+mi3_8b/test_random_s3,mi3_8b,RQ2,test,random,k*,3300,3300,3,yes,,data/examples/random_seed3.csv
+mi3_8b/test_balanced_s1,mi3_8b,RQ2,test,balanced,k*,3300,3300,1,yes,,data/examples/balanced_seed1.csv
+mi3_8b/test_balanced_s2,mi3_8b,RQ2,test,balanced,k*,3300,3300,2,yes,,data/examples/balanced_seed2.csv
+mi3_8b/test_balanced_s3,mi3_8b,RQ2,test,balanced,k*,3300,3300,3,yes,,data/examples/balanced_seed3.csv
+mi3_8b/test_ownproject_s1,mi3_8b,RQ2,test,ownproject,k*,3300,3300,1,yes,,data/examples/ownproject_seed1.csv
+mi3_8b/test_ownproject_s2,mi3_8b,RQ2,test,ownproject,k*,3300,3300,2,yes,,data/examples/ownproject_seed2.csv
+mi3_8b/test_ownproject_s3,mi3_8b,RQ2,test,ownproject,k*,3300,3300,3,yes,,data/examples/ownproject_seed3.csv
+mi3_8b/test_vote_kstar,mi3_8b,RQ2,test,neighbour vote,k*,3300,3300,,yes,,CPU only
+mi3_8b/test_lora_s3407,mi3_8b,RQ2,test,LoRA,,3300,3300,3407,yes,,timed runs for RQ4
+mi3_8b/test_lora_s3408,mi3_8b,RQ2,test,LoRA,,3300,3300,3408,yes,,timed runs for RQ4
+mi3_8b/test_lora_s3409,mi3_8b,RQ2,test,LoRA,,3300,3300,3409,yes,,timed runs for RQ4
+mi3_8b/lopo_ragtag_kstar,mi3_8b,RQ3a,test,RAGTAG,k*,3000,3300,,yes,,"11 folds, one prediction file"
+mi3_8b/lopo_lora_s3407,mi3_8b,RQ3a,test,LoRA,,3000,3300,3407,yes,,"11 fine-tunes, one prediction file"
+mi3_8b/budget_ragtag_kstar_p10,mi3_8b,RQ3b,test,RAGTAG,k*,330,3300,,yes,,
+mi3_8b/budget_lora_p10_s3407,mi3_8b,RQ3b,test,LoRA,,330,3300,3407,yes,,3 epochs
+mi3_8b/budget_ragtag_kstar_p25,mi3_8b,RQ3b,test,RAGTAG,k*,825,3300,,yes,,
+mi3_8b/budget_lora_p25_s3407,mi3_8b,RQ3b,test,LoRA,,825,3300,3407,yes,,3 epochs
+mi3_8b/budget_ragtag_kstar_p50,mi3_8b,RQ3b,test,RAGTAG,k*,1650,3300,,yes,,
+mi3_8b/budget_lora_p50_s3407,mi3_8b,RQ3b,test,LoRA,,1650,3300,3407,yes,,3 epochs
+mi3_8b/cost_zeroshot,mi3_8b,RQ4,timing,zeroshot,,0,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+mi3_8b/cost_ragtag_kstar,mi3_8b,RQ4,timing,ragtag_kstar,,3300,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+mi3_8b/cost_lora,mi3_8b,RQ4,timing,lora,,3300,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+gr42_8b/val_ragtag_k0,gr42_8b,RQ1,validation,zero-shot,0,2805,495,,yes,,reference only
+gr42_8b/val_ragtag_k3,gr42_8b,RQ1,validation,RAGTAG,3,2805,495,,yes,,selects k*
+gr42_8b/val_ragtag_k6,gr42_8b,RQ1,validation,RAGTAG,6,2805,495,,yes,,selects k*
+gr42_8b/val_ragtag_k9,gr42_8b,RQ1,validation,RAGTAG,9,2805,495,,yes,,selects k*
+gr42_8b/val_ragtag_k12,gr42_8b,RQ1,validation,RAGTAG,12,2805,495,,yes,,selects k*
+gr42_8b/val_ragtag_k15,gr42_8b,RQ1,validation,RAGTAG,15,2805,495,,yes,,selects k*
+gr42_8b/test_zeroshot,gr42_8b,RQ2,test,zero-shot,0,0,3300,,yes,,
+gr42_8b/test_ragtag_k3,gr42_8b,RQ1/RQ2,test,RAGTAG,3,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gr42_8b/test_ragtag_k6,gr42_8b,RQ1/RQ2,test,RAGTAG,6,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gr42_8b/test_ragtag_k9,gr42_8b,RQ1/RQ2,test,RAGTAG,9,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gr42_8b/test_ragtag_k12,gr42_8b,RQ1/RQ2,test,RAGTAG,12,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gr42_8b/test_ragtag_k15,gr42_8b,RQ1/RQ2,test,RAGTAG,15,3300,3300,,yes,,the k = k* run is the RQ2 result; the others are descriptive
+gr42_8b/test_random_s1,gr42_8b,RQ2,test,random,k*,3300,3300,1,yes,,data/examples/random_seed1.csv
+gr42_8b/test_random_s2,gr42_8b,RQ2,test,random,k*,3300,3300,2,yes,,data/examples/random_seed2.csv
+gr42_8b/test_random_s3,gr42_8b,RQ2,test,random,k*,3300,3300,3,yes,,data/examples/random_seed3.csv
+gr42_8b/test_balanced_s1,gr42_8b,RQ2,test,balanced,k*,3300,3300,1,yes,,data/examples/balanced_seed1.csv
+gr42_8b/test_balanced_s2,gr42_8b,RQ2,test,balanced,k*,3300,3300,2,yes,,data/examples/balanced_seed2.csv
+gr42_8b/test_balanced_s3,gr42_8b,RQ2,test,balanced,k*,3300,3300,3,yes,,data/examples/balanced_seed3.csv
+gr42_8b/test_ownproject_s1,gr42_8b,RQ2,test,ownproject,k*,3300,3300,1,yes,,data/examples/ownproject_seed1.csv
+gr42_8b/test_ownproject_s2,gr42_8b,RQ2,test,ownproject,k*,3300,3300,2,yes,,data/examples/ownproject_seed2.csv
+gr42_8b/test_ownproject_s3,gr42_8b,RQ2,test,ownproject,k*,3300,3300,3,yes,,data/examples/ownproject_seed3.csv
+gr42_8b/test_vote_kstar,gr42_8b,RQ2,test,neighbour vote,k*,3300,3300,,yes,,CPU only
+gr42_8b/test_lora_s3407,gr42_8b,RQ2,test,LoRA,,3300,3300,3407,yes,,timed runs for RQ4
+gr42_8b/test_lora_s3408,gr42_8b,RQ2,test,LoRA,,3300,3300,3408,yes,,timed runs for RQ4
+gr42_8b/test_lora_s3409,gr42_8b,RQ2,test,LoRA,,3300,3300,3409,yes,,timed runs for RQ4
+gr42_8b/lopo_ragtag_kstar,gr42_8b,RQ3a,test,RAGTAG,k*,3000,3300,,yes,,"11 folds, one prediction file"
+gr42_8b/lopo_lora_s3407,gr42_8b,RQ3a,test,LoRA,,3000,3300,3407,yes,,"11 fine-tunes, one prediction file"
+gr42_8b/budget_ragtag_kstar_p10,gr42_8b,RQ3b,test,RAGTAG,k*,330,3300,,yes,,
+gr42_8b/budget_lora_p10_s3407,gr42_8b,RQ3b,test,LoRA,,330,3300,3407,yes,,3 epochs
+gr42_8b/budget_ragtag_kstar_p25,gr42_8b,RQ3b,test,RAGTAG,k*,825,3300,,yes,,
+gr42_8b/budget_lora_p25_s3407,gr42_8b,RQ3b,test,LoRA,,825,3300,3407,yes,,3 epochs
+gr42_8b/budget_ragtag_kstar_p50,gr42_8b,RQ3b,test,RAGTAG,k*,1650,3300,,yes,,
+gr42_8b/budget_lora_p50_s3407,gr42_8b,RQ3b,test,LoRA,,1650,3300,3407,yes,,3 epochs
+gr42_8b/cost_zeroshot,gr42_8b,RQ4,timing,zeroshot,,0,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+gr42_8b/cost_ragtag_kstar,gr42_8b,RQ4,timing,ragtag_kstar,,3300,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+gr42_8b/cost_lora,gr42_8b,RQ4,timing,lora,,3300,330,,yes,,data/timing_subset.csv; batch 1 and largest batch
+gpt62sol/val_ragtag_k0,gpt62sol,RQ1,validation,zero-shot,0,2805,495,,yes,,reference only
+gpt62sol/val_ragtag_k3,gpt62sol,RQ1,validation,RAGTAG,3,2805,495,,yes,,selects k*
+gpt62sol/val_ragtag_k6,gpt62sol,RQ1,validation,RAGTAG,6,2805,495,,yes,,selects k*
+gpt62sol/val_ragtag_k9,gpt62sol,RQ1,validation,RAGTAG,9,2805,495,,yes,,selects k*
+gpt62sol/val_ragtag_k12,gpt62sol,RQ1,validation,RAGTAG,12,2805,495,,yes,,selects k*
+gpt62sol/val_ragtag_k15,gpt62sol,RQ1,validation,RAGTAG,15,2805,495,,yes,,selects k*
+gpt62sol/val_ragtag_kstar_repeat,gpt62sol,RQ1,validation,RAGTAG,k*,2805,495,,yes,,repeat for label flip rate
+gpt62sol/test_zeroshot,gpt62sol,RQ2,test,zero-shot,0,0,3300,,yes,,
+gpt62sol/test_ragtag_kstar,gpt62sol,RQ2,test,RAGTAG,k*,3300,3300,,yes,,
+gpt62sol/test_random_s1,gpt62sol,RQ2,test,random,k*,3300,3300,1,yes,,data/examples/random_seed1.csv
+gpt62sol/test_balanced_s1,gpt62sol,RQ2,test,balanced,k*,3300,3300,1,yes,,data/examples/balanced_seed1.csv
+gpt62sol/test_ownproject_s1,gpt62sol,RQ2,test,ownproject,k*,3300,3300,1,yes,,data/examples/ownproject_seed1.csv
+gpt62sol/test_vote_kstar,gpt62sol,RQ2,test,neighbour vote,k*,3300,3300,,yes,,CPU only
+gpt62sol/lopo_ragtag_kstar,gpt62sol,RQ3a,test,RAGTAG,k*,3000,3300,,yes,,"11 folds, one prediction file"

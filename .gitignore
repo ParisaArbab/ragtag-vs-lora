@@ -16,3 +16,4 @@ paper/**/*.aux
 paper/**/*.bbl
 paper/**/*.blg
 paper/**/*.out
+/data/issues.csv
